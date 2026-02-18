@@ -1,14 +1,14 @@
 Feature: Test for @POST /api/inventory/add
 
+Background:
+    * def config = read('classpath:config.json')
+    * def endpoint = config.endpoint
+
 Scenario: Try to add item to inventory with missing information
-    Given url 'http://localhost:3100/api/inventory/add'
+    Given url endpoint + 'add'
     And request
     """
-    {
-      "name": "Hawaiian",
-      "image": "hawaiian.png",
-      "price": "$14"
-    }
+    {}
     """
     When method post
     Then status 400

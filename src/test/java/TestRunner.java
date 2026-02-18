@@ -5,12 +5,12 @@ class TestRunner {
     @Karate.Test
     Karate suite() {
         return Karate.run(
-                "classpath:getInventory.feature",
-                "classpath:getFilteredResults.feature",
-                "classpath:addNewItem.feature",
-                "classpath:addNewItemsNoDuplicates.feature",
-                "classpath:addNewItemMissingInformation.feature",
-                "classpath:addNewItemAndValidate.feature"
+                "classpath:tests/getInventory.feature",
+                "classpath:tests/getFilteredResults.feature",
+                "classpath:tests/addNewItem.feature",
+                "classpath:tests/addNewItemsNoDuplicates.feature",
+                "classpath:tests/addNewItemMissingInformation.feature",
+                "classpath:tests/addNewItemAndValidate.feature"
         );
     }
 

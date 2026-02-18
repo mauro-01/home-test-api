@@ -1,11 +1,15 @@
 Feature: Test for @POST /api/inventory/add
 
   Background:
-    * url 'http://localhost:3100/api/inventory/add'
+    * def config = read('classpath:config.json')
+    * def endpoint = config.endpoint
+    * def generator = function(){return Math.floor(Math.random() * 90 + 10).toString()}
+    * def randomId = callonce generator
+
     * def payload =
     """
     {
-      "id": "11",
+      "id": "#(randomId)",
       "name": "Hawaiian",
       "image": "hawaiian.png",
       "price": "$14"
@@ -13,11 +17,13 @@ Feature: Test for @POST /api/inventory/add
     """
 
   Scenario: Add new item to the inventory
-    Given request payload
+    Given url endpoint + 'add'
+    And request payload
     When method post
     Then status 200
 
   Scenario: Verify that duplicate payload returns an error
-    Given request payload
+    Given url endpoint + 'add'
+    And request payload
     When method post
     Then status 400
